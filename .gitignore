@@ -1,0 +1,77 @@
+# =========================
+# Node modules
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor files
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Build folders
+# =========================
+/build
+/dist
+/client/build
+
+# =========================
+# Coverage
+# =========================
+coverage/
+
+# =========================
+# Temporary files
+# =========================
+tmp/
+temp/
+
+# =========================
+# MongoDB local data (if any)
+# =========================
+data/
+*.db
+
+# =========================
+# React specific
+# =========================
+/client/node_modules/
+/client/.env
+/client/.cache
+
+# =========================
+# Server specific
+# =========================
+/server/node_modules/
+/server/uploads/
+
+# =========================
+# Misc
+# =========================
+*.local

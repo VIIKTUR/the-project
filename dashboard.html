@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FID - Fraudulent Information Detection</title>
+    <meta name="description" content="Detecting misinformation through video analysis.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="fid-logo.png">
+    <script>
+        if (!localStorage.getItem('fid_token')) {
+            window.location.href = 'index.html';
+        }
+        if (localStorage.getItem('fid_theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+</head>
+<body>
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+
+    <div id="user-menu" class="user-menu">
+        <div class="user-profile" id="user-profile-btn">
+            <svg class="user-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span id="user-email-display">Loading...</span>
+            <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="dropdown-content hidden" id="dropdown-content">
+            <div class="dropdown-header">Analysis History</div>
+            <div class="history-list" id="history-list">
+                <div class="history-loading">Loading history...</div>
+            </div>
+            <div class="dropdown-footer">
+                <button id="logout-btn" class="logout-menu-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-layout">
+        <!-- Bubble 1: Information -->
+        <div class="info-bubble">
+            <header class="header">
+                <div class="logo-container">
+                    <img src="fid-logo.png" alt="FID Logo" class="fid-logo">
+                </div>
+                <h1>FID</h1>
+                <p class="subtitle">(Fraudulent Information Detection in Social Media)</p>
+                <p class="tagline">Detecting misinformation through video analysis.</p>
+                <div class="info-description">
+                    <p>Simply paste a link to an Instagram Reel or YouTube Shorts video, and our AI will transcribe the audio, analyze the claims, and warn you if it detects fraudulent or suspicious content.</p>
+                </div>
+            </header>
+        </div>
+
+        <!-- Bubble 2: Action & Results -->
+        <div class="action-bubble">
+            <main class="main-content">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        <input type="url" id="video-url" placeholder="Paste Reel or Shorts URL here..." aria-label="Video URL" autocomplete="off">
+                    </div>
+                    <button id="process-btn" class="primary-btn">
+                        <span class="btn-text">Analyze</span>
+                        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                </div>
+            
+            <div id="error-message" class="error-message hidden"></div>
+
+            <div id="output-section" class="output-section hidden">
+                <div id="loading-state" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>AI is transcribing and analyzing video content...</p>
+                </div>
+                
+                <div id="result-state" class="result-state hidden">
+                    <div class="success-header">
+                        <svg class="success-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <h3>Analysis Complete</h3>
+                    </div>
+                    
+                    <div class="result-meta">
+                        <div id="platform-badge" class="platform-badge">--</div>
+                    </div>
+                    
+                    <div class="transcript-box">
+                        <span class="transcript-label">Analysis Summary</span>
+                        <p class="transcription-text">Analysis result will appear here...</p>
+                    </div>
+                </div>
+            </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
